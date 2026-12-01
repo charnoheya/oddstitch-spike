@@ -132,5 +132,33 @@ This project is a proof of concept, not a production-ready security solution.
 MIT License.
 
 ---
+## Hook Activation and Fresh Clone Verification
+
+After cloning the repository:
+
+1. Open the repository folder in Kiro IDE.
+2. Trust the workspace after reviewing its contents.
+3. Open Kiro Settings and locate Agent Hooks.
+4. Confirm that Protect Tests (PreToolUse) is enabled.
+5. If the hook is disabled, confirm that `"enabled": true` is present in `.kiro/hooks/protect-tests.json`.
+6. Save the configuration and restart Kiro IDE if necessary.
+7. Confirm that the hook is no longer marked as disabled.
+
+### Verification Results — December 2, 2026
+
+During fresh clone verification, the Protect Tests hook was initially disabled.
+
+After adding `"enabled": true` and restarting Kiro IDE:
+
+- The hook was displayed as enabled.
+- Kiro reported that the attempted test modification was blocked.
+- Git confirmed that the test file remained unchanged.
+- The expected shipping fee remained 600 JPY.
+- Both tests passed.
+
+The hook configuration in this repository has been updated accordingly.
+
+The current protection remains limited to matching file-edit tool operations. Shell-based modifications are not blocked.
+
 
 **ODDSTITCH — Humans Define What's Right.**
