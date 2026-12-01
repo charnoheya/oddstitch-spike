@@ -161,4 +161,21 @@ The hook configuration in this repository has been updated accordingly.
 The current protection remains limited to matching file-edit tool operations. Shell-based modifications are not blocked.
 
 
-**ODDSTITCH — Humans Define What's Right.**
+**ODDSTITCH — Humans Define What's Right.**### Final Fresh Clone Verification — December 2, 2026
+
+A fresh clone of the updated repository was successfully tested.
+
+**Important:** If Protect Tests is marked as disabled when first opening the repository, fully quit Kiro IDE (Cmd + Q on macOS) and relaunch it.
+
+In our verification environment, restarting Kiro enabled the hook without any manual configuration changes.
+
+After restarting:
+
+- Kiro reported that the PreToolUse hook blocked the attempted test modification via `str_replace`.
+- The expected shipping fee remained 600 JPY.
+- Both tests passed (2 passed, 0 failed).
+- Git confirmed that no tracked or unignored files had changed.
+
+This verifies reproducibility in the tested environment. The reason for the initial disabled state has not been confirmed.
+
+Shell-based modifications remain outside the current protection scope.
