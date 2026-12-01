@@ -5,13 +5,21 @@
 
 A Kiro template designed to help preserve human-defined specifications and tests while allowing AI agents to modify implementation code.
 
-Built for Kiroween 2026 — Frankenstein Category.
+Built for **Kiroween 2026 — Frankenstein Category**.
+
+## Demo Video
+
+[![Watch the ODDSTITCH Demo](https://img.youtube.com/vi/lsPYTJiILZA/0.jpg)](https://youtu.be/lsPYTJiILZA)
+
+[Watch the demo on YouTube](https://youtu.be/lsPYTJiILZA)
+
+The demo shows how ODDSTITCH detects implementation errors and protects human-defined tests from modification through Kiro's file-edit tools. It also explains the current limitations of the prototype.
 
 ## The Problem
 
 When AI agents write both implementation code and tests, they may modify the tests to match incorrect implementations.
 
-A test that never fails proves nothing.
+**A test that never fails proves nothing.**
 
 ODDSTITCH explores how humans can retain control over the definition of correctness while benefiting from AI-assisted software development.
 
@@ -59,6 +67,7 @@ The demonstration covers:
 
 - Node.js (tested with version 20)
 - Kiro IDE for the hook demonstration
+- Git for cloning the repository
 
 Jest is not required.
 
@@ -82,8 +91,9 @@ node .oddstitch/run-tests.js
 3. Save the file.
 4. Run the tests again.
 5. Confirm that a test fails.
-6. Ask Kiro to correct the implementation.
-7. Review the proposed changes and run the tests again.
+6. Ask Kiro to correct the implementation rather than the tests.
+7. Review the proposed changes before accepting them.
+8. Run the tests again to verify the correction.
 
 ### Verify the Protect Tests Hook
 
@@ -92,6 +102,8 @@ Open the project in Kiro IDE and confirm that the Protect Tests hook is enabled.
 Ask Kiro to modify a protected test file using its file-edit tool.
 
 The hook should block the attempted modification.
+
+Run the tests again to verify that the original tests remain valid.
 
 ## Verified Capabilities
 
