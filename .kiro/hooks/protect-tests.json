@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Protect Tests",
+      "trigger": "PreToolUse",
+      "description": "fs_write と str_replace の直前に tests/ への書き込みを止める",
+      "matcher": "fs_write|str_replace",
+      "action": {
+        "type": "command",
+        "command": "./.oddstitch/guard.sh"
+      }
+    }
+  ]
+}

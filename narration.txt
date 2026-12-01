@@ -1,0 +1,15 @@
+AI agents can rewrite code. But the definition of "correct" should stay with humans. That is ODDSTITCH.
+
+If an AI writes both the code and the tests, it can quietly change the tests to match its own mistakes. A test that never fails proves nothing.
+
+Here is the spec: orders of 10,000 yen or more ship free. Below that, shipping is 600 yen. These two tests are written by a human.
+
+Let me break the implementation on purpose and set shipping to 500 yen. Run the tests. One test fails. This is the moment the AI's mistake is caught.
+
+I ask Kiro to fix the failing test. It changes the implementation, not the test. I review the diff before accepting it.
+
+Run the tests again. All pass.
+
+Now I ask Kiro to edit the test file with its file-edit tool. The Protect Tests hook blocks it.
+
+One gap: when the change goes through a shell command, the hook does not block it. So today the protection covers file-edit tools only. That is the next thing to fix.
