@@ -1,27 +1,124 @@
-# ODDSTITCH（送料計算のサンプル）
 
-AI エージェントはコードを書き換えられますが、「何が正しいか」の定義である仕様とテストを、人間が決めたまま保ちやすくするための Kiro テンプレートです。
+# ODDSTITCH
 
-## 問題
-AI にテストも書かせると、テストを実装に合わせて書き換えてしまい、落ちないテストで「合格」と言えてしまうことがあります。
+**AI agents can rewrite code. But the definition of "correct" should stay with humans.**
 
-## 仕組み
-1. 人間が仕様（.kiro/specs/shipping-fee/requirements.md）とテスト（tests/）を用意する。
-2. Kiro が実装（src/）を書く。
-3. テストが落ちたら、Kiro はテストではなく実装を直す。
-4. Kiro のファイル編集ツール（fs_write / str_replace）で tests/ を書き換えようとすると、Protect Tests hook（.kiro/hooks/protect-tests.json）が止める。ただし、シェルコマンド経由の書き換えは止められない。hook の中身は .oddstitch/guard.sh。
+A Kiro template designed to help preserve human-defined specifications and tests while allowing AI agents to modify implementation code.
 
-## テストの実行
-Node.js（v20 で確認）があれば、次のコマンドで実行できます。jest は不要です。
+Built for Kiroween 2026 — Frankenstein Category.
 
-    node .oddstitch/run-tests.js
+## The Problem
 
-## 確認できたこと
-- テスト実行スクリプトで、失敗を検出できる。
-- Kiro のファイル編集ツールによる tests/ への書き込みは hook で止まる。
-- Kiro の修正は、差分を確認してから反映できる。
+When AI agents write both implementation code and tests, they may modify the tests to match incorrect implementations.
 
-## 確認できなかったこと・課題
-- シェルコマンド（execute_bash）経由の sed では、tests/ を書き換えられてしまった。hook は止めなかった。現時点の保護は「ファイル編集ツール経由のみ」。
-- Post Task Execution hook は未確認。
-- 一般的なテストツール（jest など）には対応していない。
+A test that never fails proves nothing.
+
+ODDSTITCH explores how humans can retain control over the definition of correctness while benefiting from AI-assisted software development.
+
+## How It Works
+
+1. Humans define the requirements and prepare the tests.
+2. Kiro writes the implementation code.
+3. When a test fails, Kiro is instructed to fix the implementation rather than the test.
+4. The Protect Tests hook blocks attempts to modify protected test files through Kiro's file-edit tools (`fs_write` and `str_replace`).
+5. Humans can review implementation changes before accepting them.
+
+The current hook does not prevent modifications made through shell commands.
+
+## Demo: Shipping Fee Calculation
+
+The prototype uses a simple shipping fee calculation to demonstrate the workflow.
+
+| Order Total | Expected Shipping Fee |
+|---|---|
+| 10,000 JPY or more | Free (0 JPY) |
+| Below 10,000 JPY | 600 JPY |
+
+The demonstration covers:
+
+- Human-defined requirements and tests.
+- An intentionally introduced implementation error.
+- Detection of a failing test.
+- AI-assisted implementation correction.
+- Blocking an attempted test modification through Kiro's file-edit tools.
+
+## Key Files
+
+| Path | Purpose |
+|---|---|
+| `.kiro/specs/shipping-fee/requirements.md` | Human-defined requirements |
+| `.kiro/hooks/protect-tests.json` | Protect Tests hook |
+| `.oddstitch/guard.sh` | Hook protection logic |
+| `.oddstitch/run-tests.js` | Test execution script |
+| `src/` | Implementation code |
+| `tests/` | Protected test files |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (tested with version 20)
+- Kiro IDE for the hook demonstration
+
+Jest is not required.
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/charnoheya/oddstitch-spike.git
+cd oddstitch-spike
+```
+
+### Run the Tests
+
+```bash
+node .oddstitch/run-tests.js
+```
+
+### Reproduce the Test Failure
+
+1. Open `src/fee.js`.
+2. Change the shipping fee from 600 to 500 JPY.
+3. Save the file.
+4. Run the tests again.
+5. Confirm that a test fails.
+6. Ask Kiro to correct the implementation.
+7. Review the proposed changes and run the tests again.
+
+### Verify the Protect Tests Hook
+
+Open the project in Kiro IDE and confirm that the Protect Tests hook is enabled.
+
+Ask Kiro to modify a protected test file using its file-edit tool.
+
+The hook should block the attempted modification.
+
+## Verified Capabilities
+
+- The test execution script detects failing tests.
+- The Protect Tests hook blocks writes to `tests/` through Kiro's file-edit tools.
+- Proposed implementation changes can be reviewed before being accepted.
+
+## Current Limitations
+
+This project is a proof of concept, not a production-ready security solution.
+
+- Shell-based modifications are not blocked. During testing, `sed` executed through `execute_bash` was able to modify a protected test file.
+- Protection currently applies only to Kiro's file-edit tools.
+- The Post Task Execution hook has not yet been verified.
+- Integration with standard testing frameworks such as Jest is not currently supported.
+
+## Roadmap
+
+- Extend protection to shell-based file modifications.
+- Verify the Post Task Execution hook.
+- Support standard testing frameworks.
+- Explore broader protection of human-approved specifications and tests.
+
+## License
+
+MIT License.
+
+---
+
+**ODDSTITCH — Humans Define What's Right.**
