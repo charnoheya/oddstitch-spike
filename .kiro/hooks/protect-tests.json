@@ -9,7 +9,8 @@
       "action": {
         "type": "command",
         "command": "./.oddstitch/guard.sh"
-      }
+      },
+      "enabled": true
     }
   ]
 }
